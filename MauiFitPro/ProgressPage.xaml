@@ -1,0 +1,129 @@
+﻿<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.ProgressPage">
+
+    <Grid>
+
+        <!-- ✅ BACKGROUND IMAGE -->
+        <Image Source="bg.jpg"
+               Aspect="AspectFill"/>
+
+        <!-- ✅ DARK OVERLAY -->
+        <BoxView BackgroundColor="#80000000"/>
+
+        <!-- ✅ MODAL (BOTTOM SHEET) -->
+        <Grid VerticalOptions="End">
+
+            <Frame BackgroundColor="#2C2C2C"
+                   CornerRadius="25"
+                   Padding="20"
+                   Margin="10"
+                   HasShadow="True">
+
+                <ScrollView>
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- HEADER -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Fitness Progress"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White"/>
+
+                        </Grid>
+
+                        <!-- TOP STATS -->
+                        <Grid ColumnDefinitions="*,*,*">
+                            <VerticalStackLayout>
+                                <Label Text="100 lbs" TextColor="White"/>
+                                <Label Text="Start" FontSize="10" TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="75 lbs" TextColor="White"/>
+                                <Label Text="Now" FontSize="10" TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout HorizontalOptions="End">
+                                <Label Text="80%" TextColor="#20C997"/>
+                                <Label Text="Goal" FontSize="10" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <ProgressBar Progress="0.8"
+                                     ProgressColor="#20C997"/>
+
+                        <!-- DATE -->
+                        <VerticalStackLayout>
+                            <Label Text="Date" TextColor="White"/>
+                            <Frame BackgroundColor="#444"
+                                   CornerRadius="12">
+                                <DatePicker x:Name="DatePicker"
+                                            TextColor="White"/>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- WEIGHT -->
+                        <VerticalStackLayout>
+                            <Label Text="Weight" TextColor="White"/>
+                            <Frame BackgroundColor="#444"
+                                   CornerRadius="12">
+                                <HorizontalStackLayout>
+                                    <Entry x:Name="WeightEntry"
+                                           Placeholder="Enter weight"
+                                           Keyboard="Numeric"
+                                           TextColor="White"
+                                           HorizontalOptions="FillAndExpand"/>
+                                    <Label Text="kg"
+                                           TextColor="White"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- UPDATE BUTTON -->
+                        <Button Text="Update Progress"
+                                BackgroundColor="#20C997"
+                                TextColor="Black"
+                                CornerRadius="12"
+                                Clicked="OnUpdateProgress"/>
+
+                        <!-- IMAGE UPLOAD -->
+                        <VerticalStackLayout>
+                            <Label Text="Add Proof Image"
+                                   TextColor="White"/>
+
+                            <Frame BackgroundColor="#444"
+                                   HeightRequest="120"
+                                   CornerRadius="12">
+
+                                <Grid>
+                                    <Label Text="+"
+                                           FontSize="30"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           TextColor="White"/>
+                                </Grid>
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnPickImage"/>
+                                </Frame.GestureRecognizers>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- SAVE -->
+                        <Button Text="Save"
+                                BackgroundColor="#20C997"
+                                TextColor="Black"
+                                CornerRadius="12"
+                                Clicked="OnSave"/>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

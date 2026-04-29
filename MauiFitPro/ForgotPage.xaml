@@ -1,0 +1,35 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.ForgotPage"
+    BackgroundImageSource="bg.jpg">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Send OTP to Email"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Enter Email" 
+                   x:Name="emailEntry"/>
+
+            <Button Text="Send OTP"
+                    BackgroundColor="#20C997"
+                    TextColor="White"
+                    Clicked="OnSendOtp"/>
+
+            <Label Text="Enter OTP"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Enter OTP" x:Name="otpEntry"/>
+
+            <Button Text="Change Password"
+                    BackgroundColor="#20C997"
+                    TextColor="White"
+                    Clicked="OnChangePassword"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

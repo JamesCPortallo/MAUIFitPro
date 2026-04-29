@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.ProfilePage"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F8F9FA">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- HEADER with Back Button -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="White"
+              Padding="16,12"
+              ColumnDefinitions="Auto,*,Auto">
+
+            <!-- Back Button -->
+            <ImageButton 
+                Grid.Column="0"
+                Source="back.png" 
+                WidthRequest="20" 
+                HeightRequest="20"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                Clicked="OnBackButtonClicked" />
+
+            <!-- Page Title -->
+            <Label 
+                Grid.Column="1"
+                Text="Profile"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#1C2526" />
+
+            <!-- Optional: Right side (can be empty or add settings icon later) -->
+            <Grid Grid.Column="2" WidthRequest="28" />
+
+        </Grid>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1">
+            <Image Source="bg.jpg" 
+                   Aspect="AspectFill" 
+                   Opacity="0.85"/>
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="15">
+
+                    <!-- PROFILE IMAGE -->
+                    <Border StrokeThickness="0"
+                            HeightRequest="100"
+                            WidthRequest="100"
+                            StrokeShape="RoundRectangle 50"
+                            HorizontalOptions="Center"
+                            Margin="0,20,0,10">
+                        <Image Source="user2.png" Aspect="AspectFill"/>
+                    </Border>
+
+                    <!-- NAME -->
+                    <Label Text="John Doe"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+
+                    <!-- INFO CARD -->
+                    <Border Style="{StaticResource GlassCard}"
+                            Padding="16"
+                            Margin="0,10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Weight: 70kg" 
+                                   FontSize="16"
+                                   TextColor="#34495E"/>
+                            <Label Text="Height: 170cm" 
+                                   FontSize="16"
+                                   TextColor="#34495E"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

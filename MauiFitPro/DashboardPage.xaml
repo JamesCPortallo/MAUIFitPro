@@ -1,0 +1,206 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.DashboardPage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="0">
+
+            <Image Source="bg.jpg" Aspect="AspectFill"/>
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="18">
+
+                    <!-- HEADER (PROFILE + TITLE) -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+
+                        <Image Source="user2.png"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Aspect="AspectFill"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="GoProfilePage" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="0">
+                            <Label Text="Hertchel C."
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                   TextColor="Black"/>
+
+                            <Label Text="Dashboard"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- WEEK PLAN (CLICKABLE + NO OVERLAP) -->
+                    <Label Text="This Week’s Plan"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                    <HorizontalStackLayout Spacing="10">
+
+                        <!-- ITEM 1 -->
+                        <Border Style="{StaticResource GlassCard}"
+                                WidthRequest="160">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="GoSchedule"/>
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Biking" FontAttributes="Bold"/>
+                                <Label Text="🚴" FontSize="20"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- ITEM 2 -->
+                        <Border Style="{StaticResource GlassCard}"
+                                WidthRequest="160">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="GoSchedule"/>
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Running" FontAttributes="Bold"/>
+                                <Label Text="🏃" FontSize="20"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </HorizontalStackLayout>
+
+                    <!-- DAILY PROGRESS -->
+                    <Label Text="Daily Progress" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="Calories"/>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="8,450 / 10,000"/>
+                                <Label Text="45/60" Grid.Column="1"/>
+                            </Grid>
+
+                            <ProgressBar Progress="0.85"/>
+
+                            <Label Text="Protein"/>
+                            <ProgressBar Progress="0.7"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- FEATURED WORKOUT (CLICKABLE) -->
+                    <Label Text="Featured Workout" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="GoWorkouts"/>
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Image Source="workout2.png"
+                                       WidthRequest="70"
+                                       HeightRequest="70"/>
+
+                                <VerticalStackLayout>
+                                    <Label Text="High Plank"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="3 sets • Beginner"/>
+                                </VerticalStackLayout>
+
+                            </HorizontalStackLayout>
+
+                            <Button Text="Start Session"
+                                    BackgroundColor="#20C997"
+                                    TextColor="Black"
+                                    CornerRadius="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- NUTRITION -->
+                    <Label Text="Nutrition Log" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+
+                            <!-- Breakfast -->
+                            <VerticalStackLayout>
+                                <Label Text="🍳">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OpenBreakfast"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="Breakfast" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <!-- Lunch -->
+                            <VerticalStackLayout>
+                                <Label Text="🍛">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OpenLunch"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="Lunch" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <!-- Dinner -->
+                            <VerticalStackLayout>
+                                <Label Text="🍗">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OpenDinner"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="Dinner" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <!-- Snack -->
+                            <VerticalStackLayout>
+                                <Label Text="🥤">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OpenSnack"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="Snack" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- COMMUNITY (CLICKABLE) -->
+                    <Label Text="Community" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="GoCommunity"/>
+                        </Border.GestureRecognizers>
+
+                        <HorizontalStackLayout Spacing="10">
+
+                            <Image Source="community.png"
+                                   WidthRequest="40"
+                                   HeightRequest="40"/>
+
+                            <VerticalStackLayout>
+                                <Label Text="Hannah" FontAttributes="Bold"/>
+                                <Label Text="I finished 5km session!" FontSize="12"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

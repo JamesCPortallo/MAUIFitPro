@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.CommunityPage"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+
+        <!-- ✅ BACKGROUND IMAGE -->
+        <Image Source="bg.jpg"
+               Aspect="AspectFill"/>
+
+        <!-- ✅ DARK OVERLAY -->
+        <BoxView BackgroundColor="#80000000"/>
+
+        <!-- MAIN CONTENT -->
+        <Grid RowDefinitions="Auto,*" Padding="0">
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0"
+                  Padding="16,12"
+                  ColumnDefinitions="Auto,*,Auto">
+
+                <!-- Left (optional back) -->
+                <ImageButton 
+                    Source="back.png"
+                    WidthRequest="28"
+                    HeightRequest="28"
+                    IsVisible="False"
+                    BackgroundColor="Transparent"/>
+
+                <!-- Title -->
+                <Label Grid.Column="1"
+                       Text="Community"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+
+                <!-- Bell -->
+                <ImageButton 
+                    Grid.Column="2"
+                    Source="bell_icon.png"
+                    WidthRequest="28"
+                    HeightRequest="28"
+                    BackgroundColor="Transparent"/>
+            </Grid>
+
+            <!-- FEED -->
+            <!-- FEED CONTAINER -->
+            <Frame Grid.Row="1"
+       Margin="12,8,12,12"
+       Padding="10"
+       BackgroundColor="#2C2C2C"
+       CornerRadius="20"
+       HasShadow="True">
+
+                <CollectionView 
+        ItemsSource="{Binding FeedItems}"
+        SelectionMode="None"
+        BackgroundColor="Transparent">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <!-- ITEM CARD -->
+                            <Frame 
+                    Padding="12"
+                    Margin="6"
+                    BackgroundColor="#F6f6f2"
+                    CornerRadius="16"
+                    HasShadow="True">
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                          RowDefinitions="Auto,Auto">
+
+                                    <!-- PROFILE -->
+                                    <Image 
+                            Grid.Column="0"
+                            Source="{Binding ProfileImage}"
+                            WidthRequest="48"
+                            HeightRequest="48"
+                            Aspect="AspectFill">
+                                        <Image.Clip>
+                                            <EllipseGeometry Center="24,24"
+                                                 RadiusX="24"
+                                                 RadiusY="24"/>
+                                        </Image.Clip>
+                                    </Image>
+
+                                    <!-- CONTENT -->
+                                    <VerticalStackLayout 
+                            Grid.Column="1"
+                            Spacing="4"
+                            Margin="12,0,0,0">
+
+                                        <Label 
+                                Text="{Binding UserName}"
+                                FontAttributes="Bold"
+                                TextColor="#1C2526"
+                                FontSize="16"/>
+
+                                        <Label 
+                                Text="{Binding ActivityText}"
+                                TextColor="#34495E"
+                                FontSize="14"/>
+
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Image Source="fire.png"
+                                       WidthRequest="16"
+                                       HeightRequest="16"/>
+                                            <Label 
+                                    Text="{Binding StreakText}"
+                                    TextColor="#FF9800"
+                                    FontSize="13"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- TIME -->
+                                    <Label 
+                            Grid.Column="2"
+                            Text="just now"
+                            TextColor="#B0BEC5"
+                            FontSize="12"/>
+                                </Grid>
+                            </Frame>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </Frame>
+
+        </Grid>
+    </Grid>
+</ContentPage>

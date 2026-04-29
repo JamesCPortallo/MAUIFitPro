@@ -1,0 +1,101 @@
+﻿<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.WorkoutsPage">
+
+    <Grid>
+
+        <!-- BACKGROUND -->
+        <Image Source="bg.jpg" Aspect="AspectFill"/>
+
+        <!-- DARK OVERLAY -->
+        <BoxView BackgroundColor="#80000000"/>
+
+        <!-- MODAL -->
+        <Grid VerticalOptions="End">
+
+            <Frame BackgroundColor="#2C2C2C"
+                   CornerRadius="25"
+                   Padding="15"
+                   Margin="10"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- HEADER -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Featured Workout"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Label Text="✕"
+                               Grid.Column="1"
+                               FontSize="18"
+                               TextColor="White">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="CloseModal"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <!-- WORKOUT LIST -->
+                    <CollectionView ItemsSource="{Binding Workouts}"
+                                    SelectionMode="None">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <!-- GLASS CARD -->
+                                <Frame BackgroundColor="#F6f6f2"
+                                       BorderColor="DimGray"
+                                       CornerRadius="15"
+                                       Padding="10"
+                                       Margin="0,5">
+
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                                        <!-- IMAGE -->
+                                        <Image Source="{Binding Image}"
+                                               WidthRequest="80"
+                                               HeightRequest="80"
+                                               Aspect="AspectFill"/>
+
+                                        <!-- DETAILS -->
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Margin="10,0"
+                                                             Spacing="2">
+
+                                            <Label Text="{Binding Name}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="Black"/>
+
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="12"
+                                                   TextColor="Black"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- BUTTON -->
+                                        <Button Grid.Column="2"
+                                                Text="Start Session"
+                                                BackgroundColor="#20C997"
+                                                TextColor="Black"
+                                                CornerRadius="12"
+                                                VerticalOptions="Center"
+                                                Clicked="OnStartSession"/>
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

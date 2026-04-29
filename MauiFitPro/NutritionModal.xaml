@@ -1,0 +1,104 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.NutritionModal"
+    BackgroundColor="#80000000">
+
+    <!-- Overlay -->
+    <Grid VerticalOptions="End">
+
+        <!-- Modal Card -->
+        <Frame BackgroundColor="#2C2C2C"
+               CornerRadius="25"
+               Padding="20"
+               Margin="10"
+               HasShadow="True">
+
+            <ScrollView>
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- HEADER -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="MealTitle"
+                               Text="Meal"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Label Text="✕"
+                               FontSize="18"
+                               TextColor="White"
+                               Grid.Column="1">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="CloseModal"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <!-- CALORIE GOAL -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Entry Placeholder="Set Calorie Goal"
+                               BackgroundColor="#444"
+                               TextColor="White"
+                               WidthRequest="180"/>
+
+                        <Button Text="Set"
+                                BackgroundColor="#20C997"
+                                TextColor="Black"
+                                CornerRadius="10"/>
+                    </HorizontalStackLayout>
+
+                    <!-- DATE -->
+                    <HorizontalStackLayout Spacing="10">
+                        <DatePicker x:Name="DatePicker"
+                                    BackgroundColor="#444"
+                                    TextColor="White"/>
+
+                        <Button Text="Set Date"
+                                BackgroundColor="#20C997"
+                                TextColor="Black"
+                                CornerRadius="10"/>
+                    </HorizontalStackLayout>
+
+                    <!-- SECTION TITLE -->
+                    <Label x:Name="SectionTitle"
+                           Text="Breakfast"
+                           TextColor="White"
+                           FontAttributes="Bold"/>
+
+                    <!-- PORTION -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Portion Size" TextColor="White"/>
+                        <Button Text="Large"
+                                BackgroundColor="#F59E0B"
+                                CornerRadius="15"
+                                Padding="10,5"/>
+                    </HorizontalStackLayout>
+
+                    <!-- QUALITY -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Quality" TextColor="White"/>
+                        <Button Text="Healthy"
+                                BackgroundColor="#22C55E"
+                                CornerRadius="15"
+                                Padding="10,5"/>
+                    </HorizontalStackLayout>
+
+                    <!-- CALORIES -->
+                    <Entry Placeholder="Calorie Count"
+                           BackgroundColor="#444"
+                           TextColor="White"/>
+
+                    <!-- SAVE -->
+                    <Button Text="Save"
+                            BackgroundColor="#20C997"
+                            TextColor="Black"
+                            CornerRadius="12"
+                            Clicked="OnSave"/>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Frame>
+    </Grid>
+</ContentPage>

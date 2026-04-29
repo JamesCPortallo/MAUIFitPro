@@ -1,0 +1,116 @@
+﻿<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.SchedulePage">
+
+    <Grid>
+
+        <!-- BACKGROUND IMAGE -->
+        <Image Source="bg.jpg"
+               Aspect="AspectFill"/>
+
+        <!-- DARK OVERLAY -->
+        <BoxView BackgroundColor="#80000000"/>
+
+        <!-- MODAL (BOTTOM SHEET) -->
+        <Grid VerticalOptions="End">
+
+            <Frame BackgroundColor="#2C2C2C"
+                   CornerRadius="25"
+                   Padding="20"
+                   Margin="10"
+                   HasShadow="True">
+
+                <ScrollView>
+                    <VerticalStackLayout Spacing="20">
+
+                        <!-- HEADER -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Schedule Workout"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White"/>
+
+                            <Label Text="✕"
+                                   Grid.Column="1"
+                                   FontSize="18"
+                                   TextColor="White">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="CloseModal"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <!-- DATE PICKER -->
+                        <Frame CornerRadius="15"
+                               BackgroundColor="#EDEDED"
+                               Padding="10">
+
+                            <Grid ColumnDefinitions="Auto,Auto,*" VerticalOptions="Center" Padding="5" BackgroundColor="White" Margin="0,5" HeightRequest="45">
+                                <!-- Month Label -->
+                                <Label x:Name="MonthLabel" Grid.Column="0" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" TextColor="Black" Margin="5,0"/>
+                                <!-- Calendar Icon -->
+                                <Image Source="calendar.png" Grid.Column="1" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" Margin="10,0"/>
+                                <!-- DatePicker -->
+                                <DatePicker Grid.Column="2" x:Name="WorkoutDatePicker" DateSelected="OnDateSelected" BackgroundColor="Transparent" TextColor="Black" VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+
+                        <!-- EXERCISE INPUT -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Add Exercise Specification"
+                                   TextColor="White"/>
+
+                            <Frame CornerRadius="15"
+                                   BackgroundColor="#BFBFBF">
+                                <Entry x:Name="ExerciseEntry"
+                                       Placeholder="Enter exercise..."
+                                       TextColor="Black"/>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- COLOR SELECT -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Color" TextColor="White"/>
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Button Text="Blue"
+                                        x:Name="BlueBtn"
+                                        Clicked="OnColorSelected"
+                                        BackgroundColor="#3B82F6"
+                                        TextColor="White"
+                                        CornerRadius="15"/>
+
+                                <Button Text="Green"
+                                        x:Name="GreenBtn"
+                                        Clicked="OnColorSelected"
+                                        BackgroundColor="#22C55E"
+                                        TextColor="White"
+                                        CornerRadius="15"/>
+
+                                <Button Text="Red"
+                                        x:Name="RedBtn"
+                                        Clicked="OnColorSelected"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        CornerRadius="15"/>
+
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- SAVE -->
+                        <Button Text="Save"
+                                BackgroundColor="#20C997"
+                                TextColor="Black"
+                                CornerRadius="15"
+                                Clicked="OnSaveClicked"/>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>
